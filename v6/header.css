@@ -1,0 +1,179 @@
+.reference-header {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .hdr {
+    display: none;
+  }
+
+  .reference-header {
+    --header-control-size: 48px;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    width: var(--wrap);
+    height: 72px;
+    margin-inline: auto;
+    gap: 16px;
+  }
+
+  .reference-header::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: rgb(255 255 255 / 64%);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+
+  .reference-header.is-scrolled::before {
+    opacity: 1;
+  }
+
+  .reference-header .header-logo img {
+    display: block;
+    width: auto;
+    height: var(--header-control-size);
+  }
+
+  .reference-header nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .reference-header nav a {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding-inline: clamp(7px, calc(3vw - 29px), 14px);
+    overflow: hidden;
+    border-radius: 22px;
+  }
+
+  .reference-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .reference-header .header-icon,
+  .reference-header .format-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--header-control-size);
+    overflow: hidden;
+    transition: color .55s ease-in-out, border-color .65s ease-in-out, background-color .65s ease-in-out;
+  }
+
+  .reference-header .header-icon {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid #dadada;
+    border-radius: 50%;
+    color: #828282;
+  }
+
+  .reference-header .header-icon svg {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .reference-header .header-icon .phone-glyph {
+    width: 25px;
+    height: 25px;
+  }
+
+  .reference-header .format-button {
+    height: 44px;
+    padding-inline: 20px;
+    border-radius: 22px;
+    background: var(--orange);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .reference-header nav a::before {
+    position: absolute;
+    content: '';
+    z-index: -1;
+    opacity: .2;
+    background: var(--orange);
+    pointer-events: none;
+    top: 100%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    border-radius: 50%;
+    transition: transform .85s cubic-bezier(.45, 0, .2, 1);
+  }
+
+  .reference-header nav a:is(:hover, :focus-visible)::before {
+    transform: translateY(-75%);
+  }
+
+  .reference-header nav a:is(:hover, :focus-visible) {
+    color: var(--ink);
+  }
+
+  .reference-header a:focus-visible {
+    outline: 3px solid #0966ee;
+    outline-offset: 5px;
+  }
+
+  .reference-header.on-dark:not(.is-scrolled) nav,
+  .reference-header.on-dark:not(.is-scrolled) .header-icon {
+    color: #fff;
+  }
+
+  .reference-header.on-dark:not(.is-scrolled) .header-icon {
+    border-color: rgba(255, 255, 255, .45);
+  }
+
+  .reference-header .header-actions :is(.format-button, .header-icon).button-origin:is(.has-button-pointer, :focus-visible, :active) {
+    color: #242424;
+  }
+}
+
+@media (min-width: 1600px) {
+  .reference-header nav {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-header::before,
+  .reference-header *,
+  .reference-header *::before {
+    transition: none;
+  }
+}
