@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   height: auto;
 }
 .site-intro.is-opening .site-intro-trigger img { animation: site-intro-logo-out .16s ease-out both; }
-.intro-playing .walker:not(.is-docked) { visibility: hidden; }
+.intro-playing .walker:not(.is-docked):not(.walking) { visibility: hidden; }
 @keyframes site-intro-rise { to { top: calc(-1 * var(--intro-arrow-height) - 1px); } }
 @keyframes site-intro-open { to { transform: translateX(var(--intro-exit)); } }
 @keyframes site-intro-logo-out { to { opacity: 0; transform: scale(.97); } }
@@ -1043,12 +1043,12 @@ h1>span{display:block}
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
-const siteIntroFinished = new Promise(resolve => {
+const mascotEntryReady = new Promise(resolve => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const presentation = Q.has('presentation');
   const sectionPreview = ['shot', 'p', 'stats', 'night', 'swarm', 'admissions', 'stamps'].some(key => Q.has(key));
   if (!presentation && (reduced.matches || sectionPreview || location.hash || scrollY > 38)) {
-    resolve();
+    resolve(false);
     return;
   }
 
@@ -1071,8 +1071,11 @@ const siteIntroFinished = new Promise(resolve => {
       clearTimeout(revealTimeout);
       root.classList.remove('intro-revealing');
     }
-    resolve();
+    resolve(false);
   }
+  intro.addEventListener('animationstart', event => {
+    if (event.animationName === 'site-intro-open') resolve(true);
+  }, { signal });
   intro.addEventListener('animationend', event => {
     if (event.animationName === 'site-intro-open') finish(true);
   }, { signal });
@@ -1571,7 +1574,7 @@ function finishMascotWalk(){
   syncWalkerReactions();
 }
 let walkerEntryAnimation;
-function walkIn(){
+function walkIn(withCurtains){
   if (scrollY > 38) {
     updateWalkerPosition(true);
     return;
@@ -1581,7 +1584,8 @@ function walkIn(){
     walkerWord.classList.add('is-highlighted');
     return;
   }
-  const from = innerWidth - walker.getBoundingClientRect().left + 40;   /* старт – за правым краем экрана */
+  const distanceFromEdge = innerWidth - walker.getBoundingClientRect().left + 40;
+  const from = withCurtains ? Math.min(distanceFromEdge, Math.max(96, innerWidth * .1)) : distanceFromEdge;
   walker.classList.remove('lean'); walker.classList.add('walking');
   /* скорость = длина шага: за полшага (0,3 с) тело проходит 2·L·sin30° = L (нога 384 ед. из 1620) – опорная стопа не скользит */
   const px = walker.getBoundingClientRect().height / 1620, speed = 384 * px / .3;
@@ -1590,7 +1594,7 @@ function walkIn(){
     { transform:`translate(${from * .38}px,-8px)`, offset:.62 },
     { transform:'translateX(0)' }
   ],
-    { duration: from / speed * 1000, easing:'linear', delay:350, fill:'backwards' });
+    { duration: from / speed * 1000, easing:'linear', delay:withCurtains ? 0 : 350, fill:'backwards' });
   walkerEntryAnimation.onfinish = () => {
     walkerEntryAnimation = undefined;
     finishMascotWalk();
@@ -1625,7 +1629,7 @@ document.addEventListener('pointerleave', () => {
   walkerGaze.style.removeProperty('--gaze-x');
   walkerGaze.style.removeProperty('--gaze-y');
 });
-addEventListener('load', () => siteIntroFinished.then(walkIn));
+mascotEntryReady.then(walkIn);
 
 // Измеряем положение до и после переноса, чтобы персонаж продолжал движение с той же точки.
 let walkerJump;
