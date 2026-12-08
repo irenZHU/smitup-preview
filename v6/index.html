@@ -719,6 +719,29 @@ h1>span{display:block}
   5%, 17%, 87%, 96% { transform: rotate(var(--step-angle)); }
   11%, 23%, 92% { transform: rotate(calc(-1 * var(--step-angle))); }
 }
+@keyframes fact-mascot-dance {
+  0%, 47%, 80%, 100% { transform: none; }
+  52% { transform: translate(-64px, -84px); }
+  58% { transform: translate(-48px, 0); }
+  65% { transform: translate(-12px, -76px); }
+  71% { transform: translate(-22px, 0); }
+}
+@keyframes fact-mascot-dance-step {
+  0%, 47%, 58%, 71%, 80%, 100% { rotate: 0deg; }
+  52% { rotate: var(--step-angle); }
+  65% { rotate: calc(-1 * var(--step-angle)); }
+}
+@keyframes fact-mascot-cheer {
+  0%, 40%, 82%, 100% { rotate: 0deg; }
+  51%, 65% { rotate: -116deg; }
+  58% { rotate: -82deg; }
+  73% { rotate: -48deg; }
+}
+@keyframes fact-mascot-joy {
+  0% { opacity: 0; }
+  47% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
 @keyframes fact-star-burst {
   0% { opacity: 0; transform: scale(.35); }
   12%, 55% { opacity: 1; }
@@ -898,6 +921,23 @@ h1>span{display:block}
     }
     .st--hundreds:hover .fact-mascot .walker-curl {
       animation:walker-curl-spring 1.65s ease-in-out;
+    }
+    @media (width:1440px) {
+      .st--hundreds:hover .fact-mascot .w-bob {
+        animation:fact-mascot-dance var(--fact-mascot-duration) ease-in-out;
+      }
+      .st--hundreds:hover .fact-mascot :is(.w-leg-l,.w-leg-r) {
+        animation:fact-mascot-walk var(--fact-mascot-duration) ease-in-out,
+          fact-mascot-dance-step var(--fact-mascot-duration) ease-in-out;
+      }
+      .st--hundreds:hover .fact-mascot .w-arm-r {
+        animation:fact-mascot-walk var(--fact-mascot-duration) ease-in-out,
+          fact-mascot-cheer var(--fact-mascot-duration) ease-in-out;
+      }
+      .fact-mascot .walker-laugh { display:inline; opacity:0; }
+      .st--hundreds:hover .fact-mascot :is(.walker-laugh,.fact-mascot-happy-eyes) {
+        animation:fact-mascot-joy var(--fact-mascot-duration) steps(1,end);
+      }
     }
   }
   .stats .results-enter{opacity:1;transform:none;transition:none}
@@ -1976,6 +2016,13 @@ resultsArtObserver.observe(stats.querySelector('.admissions-arrow'));
 const factMascot = stats.querySelector('.fact-mascot');
 const factWalker = walker.querySelector('svg').cloneNode(true);
 factWalker.setAttribute('viewBox', '-330 0 1410 1620');
+factWalker.querySelector('.walker-gaze').insertAdjacentHTML('afterend', `
+  <g class="fact-mascot-happy-eyes" opacity="0">
+    <circle cx="408" cy="732" r="66" fill="#fff"/>
+    <circle cx="647" cy="733" r="66" fill="#fff"/>
+    <path d="M360 745Q408 686 456 745M599 746Q647 687 695 746" fill="none" stroke="#000" stroke-width="17" stroke-linecap="round"/>
+  </g>
+`);
 factWalker.querySelector('.w-arm-l > path').insertAdjacentHTML('afterend', `
   <g class="fact-mascot-sign">
     <path d="M95 950v288" stroke="#3a3a3a" stroke-width="20" stroke-linecap="round"/>
