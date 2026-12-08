@@ -14,22 +14,20 @@
     z-index: 20;
     display: flex;
     align-items: center;
-    width: var(--wrap);
     height: 72px;
-    margin-inline: auto;
     gap: 16px;
   }
 
   .reference-header::before {
     content: '';
-    position: absolute;
+    position: fixed;
     z-index: -1;
-    inset: 0 auto 0 50%;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: rgb(255 255 255 / 64%);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    inset: 0 0 auto;
+    height: inherit;
+    background: rgb(255 255 255 / 48%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-block-end: 1px solid rgb(255 255 255 / 35%);
     opacity: 0;
     pointer-events: none;
     transition: opacity .22s ease;
@@ -58,14 +56,12 @@
   }
 
   .reference-header nav a {
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     height: 44px;
     padding-inline: clamp(7px, calc(3vw - 29px), 14px);
-    overflow: hidden;
     border-radius: 22px;
+    transition: color .55s ease-in-out;
   }
 
   .reference-header .header-actions {
@@ -122,27 +118,8 @@
     white-space: nowrap;
   }
 
-  .reference-header nav a::before {
-    position: absolute;
-    content: '';
-    z-index: -1;
-    opacity: .2;
-    background: var(--orange);
-    pointer-events: none;
-    top: 100%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    border-radius: 50%;
-    transition: transform .85s cubic-bezier(.45, 0, .2, 1);
-  }
-
-  .reference-header nav a:is(:hover, :focus-visible)::before {
-    transform: translateY(-75%);
-  }
-
-  .reference-header nav a:is(:hover, :focus-visible) {
-    color: var(--ink);
+  .reference-header nav a.button-origin:is(.has-button-pointer, :focus-visible, :active) {
+    color: #242424;
   }
 
   .reference-header a:focus-visible {

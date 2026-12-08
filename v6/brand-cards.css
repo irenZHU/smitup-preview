@@ -1,0 +1,477 @@
+/* Первый экран. Карточки из композиции Frame 1346. */
+.brand-cards .card-decoration { display: none; }
+.brand-cards .in {
+  isolation: isolate;
+  border-radius: 0;
+  box-shadow: 0 10px 36px #3a3a3a17;
+}
+.brand-cards .card-photo { --photo-caption-height: 29px; }
+.brand-cards .card-photo .in {
+  padding: 0;
+  transition: scale .25s cubic-bezier(.19, .75, .28, 1);
+}
+.brand-cards .card-photo:not(.grow) .in:is(:hover, :focus-visible) { scale: 1.045; }
+.brand-cards .card-photo:not(.grow) .in,
+.brand-cards .card-photo.grow .in::before { background: #ff7330; }
+.brand-cards .card-content {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+}
+.brand-cards .card-caption {
+  position: absolute;
+  z-index: 1;
+  inset: 10% auto auto 7%;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 3px;
+}
+.brand-cards .card-photo :is(.card-number, .card-label),
+.brand-cards .card--tbank :is(.card-number, .card-label) { color: var(--white); }
+.brand-cards .card-number { letter-spacing: -.035em; }
+.brand-cards .card-photo .card-number { font-size: clamp(33px, 8.8vw, 50px); }
+.brand-cards .card-photo .card-label { font-size: clamp(16px, 4.2vw, 20px); }
+.brand-cards .card--yandex { --card-color: #9bddea; }
+.brand-cards .card--otzovik { --card-color: var(--white); }
+.brand-cards .card--tbank { --card-color: #48929f; }
+
+.brand-cards .card-rating .in { overflow: hidden; }
+.brand-cards :is(.card-poster, .review-arrow) {
+  position: absolute;
+  top: var(--poster-top, 45px);
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: auto;
+  transform: translateY(calc(-1 * var(--poster-trim, 38%)));
+  clip-path: inset(var(--poster-trim, 38%) 0 0);
+  pointer-events: none;
+}
+.brand-cards .card--yandex { --poster-trim: 40%; }
+.brand-cards .card--tbank { --poster-trim: 42%; }
+.brand-cards .card--otzovik { --poster-trim: 22%; }
+.brand-cards .card-photo { --poster-top: 23%; --poster-trim: 34%; }
+.brand-cards .students-title { display: none; }
+
+.brand-cards .card-rating a.in {
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-cards .card-rating a.in:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+.review-arrow,
+.review-preview,
+.yandex-preview { display: none; }
+
+.card-universities {
+  --logo-size: clamp(48px, 4.85vw, 75px);
+  --logo-gap: clamp(5px, .5vw, 7px);
+  position: absolute;
+  inset: 45% 5% auto;
+  padding-block: 9px 13px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.university-track {
+  display: flex;
+  width: max-content;
+}
+.university-row {
+  display: flex;
+  flex: none;
+  gap: var(--logo-gap);
+  padding-inline-end: var(--logo-gap);
+}
+.university-row > span {
+  display: grid;
+  width: var(--logo-size);
+  aspect-ratio: 1;
+  place-items: center;
+  background: var(--white);
+  box-shadow: 0 5px 13px rgb(118 48 12 / 20%);
+}
+.card-universities img {
+  display: block;
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  border-radius: 0;
+}
+.brand-cards .card-photo .card-poster { transition: opacity .18s ease-out; }
+.brand-cards .card-photo:not(.grow) .in:is(:hover, :focus-visible) .card-poster { opacity: 0; }
+.brand-cards .card-photo:not(.grow) .in:is(:hover, :focus-visible) .card-universities { visibility: visible; }
+
+@keyframes university-row-enter {
+  from { visibility: hidden; transform: translateY(9px); }
+  to { visibility: visible; transform: translateY(0); }
+}
+@keyframes university-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-cards .card-photo:not(.grow) .in:is(:hover, :focus-visible) .university-track {
+    animation: university-scroll 13s linear .64s infinite;
+  }
+  .brand-cards .card-photo:not(.grow) .in:is(:hover, :focus-visible) .university-row > span {
+    animation: university-row-enter .26s ease-out var(--logo-appear-delay, .09s) backwards;
+  }
+  .university-row:first-child > :nth-child(2) { --logo-appear-delay: .14s; }
+  .university-row:first-child > :nth-child(3) { --logo-appear-delay: .19s; }
+  .university-row:first-child > :nth-child(n + 4) { --logo-appear-delay: .24s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-cards .card-photo .in,
+  .brand-cards .card-photo .card-poster {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-revealing .brand-cards .card:not(.grow) {
+    animation: card-arrive .76s cubic-bezier(.2, .78, .24, 1)
+      calc(var(--intro-rise-duration) + var(--card-entry-delay, .24s)) backwards;
+  }
+  .brand-cards .card--poster { --card-entry-delay: .22s; }
+  .brand-cards .card--otzovik { --card-entry-delay: .27s; }
+  .brand-cards .card--webinar { --card-entry-delay: .31s; }
+  .brand-cards .card--yandex { --card-entry-delay: .35s; }
+  .brand-cards .card--tbank { --card-entry-delay: .42s; }
+  .brand-cards .card-photo { --card-entry-delay: .49s; }
+  .brand-cards .card--biology { --card-entry-delay: .55s; }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translate(var(--card-entry-x, 0px), var(--card-entry-y, 60px)) rotate(var(--card-entry-angle, 0deg));
+  }
+  55% { opacity: 1; }
+  80% { transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 1199px) {
+  .brand-cards .card-rating .in {
+    min-height: 100px;
+    gap: 4px;
+    padding: 10px 8px;
+  }
+  .brand-cards .card-rating .card-number { font-size: clamp(22px, 6vw, 32px); }
+}
+@media (max-width: 1199px) and (max-height: 675px) {
+  .brand-cards .card-photo { --photo-caption-height: 22px; }
+  .brand-cards .card-photo .card-number { font-size: 34px; }
+  .brand-cards .card-rating .in { min-height: 79px; }
+}
+@media (min-width: 1200px) {
+  .brand-cards {
+    display: block;
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 20 / 7;
+    margin-top: -62px;
+  }
+  .brand-cards .card {
+    position: absolute;
+    z-index: var(--layer, 1);
+    left: var(--left);
+    top: var(--top);
+    width: var(--width);
+    height: var(--height);
+    margin: 0;
+    rotate: calc(var(--fan-cursor-angle, 0deg) * var(--cursor-angle-weight, .65));
+    --card-entry-y: clamp(140px, 18vh, 210px);
+    transition: translate .38s cubic-bezier(.2, .65, .35, 1), rotate .38s cubic-bezier(.2, .65, .35, 1);
+  }
+  .brand-cards .card:not(.grow):hover {
+    z-index: var(--layer, 1);
+    rotate: calc(var(--fan-cursor-angle, 0deg) * var(--cursor-angle-weight, .65));
+  }
+  .brand-cards .card.grow { z-index: 8; }
+  .brand-cards .card-rating .in {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: .21cqw;
+    padding: 1.64cqw 1.56cqw;
+  }
+  .brand-cards .card-photo .in:focus-visible { outline-offset: -4px; }
+
+  .brand-cards .card--poster {
+    --cursor-angle-weight: 0;
+    --cursor-shift-x: max(0px, calc(var(--fan-cursor-x, 0px) * .48));
+    --card-entry-x: 26px;
+    --card-entry-angle: -5deg;
+    --left: 0;
+    --top: 0;
+    --width: 19.43%;
+    --height: 32cqw;
+  }
+  .brand-cards .card--yandex {
+    --card-color: #9be0f0;
+    --card-entry-x: -18px;
+    --card-entry-angle: 6deg;
+    --left: 16.89%;
+    --top: 3.44cqw;
+    --width: 17.5%;
+    --height: 17.5cqw;
+    --layer: 2;
+  }
+  .brand-cards .card-poster {
+    top: 0;
+    transform: none;
+    clip-path: none;
+  }
+  .brand-cards .card--yandex .card-poster { clip-path: inset(0 0 64%); }
+  .brand-cards .card--yandex .review-arrow {
+    clip-path: inset(36% 0 0);
+    transform-origin: 50% 55%;
+  }
+  .brand-cards .card--yandex .in:is(:hover, :focus-visible) .review-arrow {
+    transform: translateY(21%) scale(1.12, .68);
+  }
+  .yandex-preview {
+    position: absolute;
+    inset: 34% 9% auto;
+    display: grid;
+    gap: .43cqw;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .card--yandex .in:is(:hover, :focus-visible) .yandex-preview {
+    visibility: visible;
+    opacity: 1;
+  }
+  .yandex-stars {
+    display: flex;
+    gap: clamp(4px, .46cqw, 8px);
+    color: #f67231;
+  }
+  .yandex-stars > span {
+    width: clamp(14px, 1.35cqw, 21px);
+    aspect-ratio: 1;
+    background: currentColor;
+    clip-path: polygon(50% 0, 65% 31%, 100% 38%, 75% 63%, 79% 99%, 50% 82%, 21% 99%, 25% 63%, 0 38%, 35% 31%);
+  }
+  .brand-cards .students-title {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: auto;
+    border-radius: 0;
+    pointer-events: none;
+  }
+  .brand-cards .card-rating :is(.card-number, .card-label),
+  .brand-cards .card-photo .card-caption {
+    inset: auto;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .brand-cards .card--otzovik {
+    --card-entry-x: 15px;
+    --card-entry-angle: -6deg;
+    --left: 53.13%;
+    --top: .42cqw;
+    --width: 23.18%;
+    --height: calc(23.18cqw * 918 / 689);
+    --layer: 1;
+  }
+  .brand-cards .card--otzovik .card-poster { clip-path: inset(0 0 80%); }
+  .brand-cards .review-arrow {
+    display: block;
+    top: 0;
+    transform: none;
+    clip-path: inset(20% 0 0);
+    transform-origin: 55% 55%;
+  }
+  .review-preview {
+    --review-indent: clamp(15px, 1.17cqw, 19px);
+    position: absolute;
+    inset: 22% 8.4% auto;
+    display: grid;
+    gap: .8cqw;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .review-excerpt {
+    position: relative;
+    margin-inline-start: var(--review-indent);
+    font-size: clamp(15px, 1.3cqw, 20px);
+    font-weight: 500;
+    line-height: 1.22;
+  }
+  .review-quote-mark {
+    color: var(--mint);
+    font-size: 2em;
+    line-height: 0;
+    vertical-align: -.1em;
+  }
+  .review-quote-mark:first-child {
+    position: absolute;
+    inset: 0 100% auto auto;
+    margin-inline-end: .1em;
+    line-height: .62;
+  }
+  .review-quote-mark:last-child {
+    margin-inline-start: .08em;
+  }
+  .review-action {
+    display: inline-flex;
+    position: relative;
+    isolation: isolate;
+    justify-self: start;
+    align-items: center;
+    gap: .55em;
+    margin-block: -3px;
+    margin-inline-start: calc(var(--review-indent, 0px) - 4px);
+    padding: 3px 4px;
+    font-size: clamp(13px, 1cqw, 16px);
+    font-weight: 500;
+    pointer-events: auto;
+  }
+  .review-action::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--mint) 60%, var(--white));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .review-action:hover::before,
+  .card-rating .in:focus-visible .review-action::before {
+    transform: scaleX(1);
+  }
+  .review-action svg {
+    width: .95em;
+    height: .95em;
+  }
+  .brand-cards .card--otzovik .in:is(:hover, :focus-visible) .review-arrow {
+    transform: translate(-5%, 26%) rotate(-10deg) scale(.87);
+  }
+  .card--otzovik .in:is(:hover, :focus-visible) .review-preview {
+    opacity: 1;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-cards .review-arrow { transition: transform .52s cubic-bezier(.23, .8, .27, 1); }
+    .review-action::before { transition: transform .28s cubic-bezier(.2, .75, .25, 1); }
+    .yandex-preview { transition: opacity .18s ease, visibility .18s; }
+    .card--yandex .in:is(:hover, :focus-visible) .yandex-stars > span {
+      animation: yandex-star-arrive .26s cubic-bezier(.22, .73, .27, 1) var(--star-delay, .06s) backwards;
+    }
+    .yandex-stars > :nth-child(2) { --star-delay: .13s; }
+    .yandex-stars > :nth-child(3) { --star-delay: .20s; }
+    .yandex-stars > :nth-child(4) { --star-delay: .27s; }
+    .yandex-stars > :nth-child(5) { --star-delay: .34s; }
+    .review-preview {
+      translate: 0 7px;
+      transition: opacity .18s ease, translate .26s ease, visibility .18s;
+    }
+    .card--otzovik .in:is(:hover, :focus-visible) .review-preview {
+      translate: 0;
+      transition-delay: .14s;
+    }
+  }
+  .brand-cards .card--tbank {
+    --card-entry-x: 22px;
+    --card-entry-angle: 5deg;
+    --left: 71.48%;
+    --top: 13.12cqw;
+    --width: 17.7%;
+    --height: 17.7cqw;
+    --layer: 6;
+  }
+  .brand-cards .card-photo {
+    --card-depth: .92;
+    --cursor-angle-weight: 0;
+    --left: 31.89%;
+    --top: 10.52cqw;
+    --width: 23.54%;
+    --height: calc(23.54cqw * 429 / 502);
+    --layer: 5;
+  }
+  .brand-cards .card--biology {
+    --card-depth: .72;
+    --card-entry-x: -14px;
+    --card-entry-angle: -5deg;
+    --left: 11.94%;
+    --top: 12.4cqw;
+    --width: 12%;
+    --height: 12cqw;
+    --layer: 4;
+  }
+  .brand-cards .card--webinar {
+    --cursor-angle-weight: 0;
+    --cursor-shift-x: min(0px, calc(var(--fan-cursor-x, 0px) * .45));
+    --card-entry-x: -26px;
+    --card-entry-angle: 6deg;
+    --left: auto;
+    right: 0;
+    --top: 6.35cqw;
+    --width: 17.8%;
+    --height: calc(17.8cqw * 783 / 441 - 1.5cqw);
+    --layer: 3;
+  }
+  .brand-cards .card-decoration { display: block; }
+  .brand-cards .card-decoration .in { display: block; height: 100%; padding: 0; overflow: hidden; }
+  .brand-cards .poster-media {
+    position: relative;
+    height: 17.2cqw;
+    overflow: hidden;
+  }
+  .brand-cards .card--poster .poster-photo {
+    display: block;
+    position: absolute;
+    width: 122%;
+    height: auto;
+    left: -22%;
+    top: -20%;
+  }
+  .brand-cards .poster-text {
+    padding: 1.25cqw 1.35cqw;
+    font-size: 1.42cqw;
+    font-weight: 500;
+    line-height: 1.16;
+  }
+  .brand-cards .biology-poster { display: block; width: 100%; height: auto; }
+  .brand-cards .card--webinar .in { background: transparent; box-shadow: none; }
+  .brand-cards .webinar-poster { display: block; width: 100%; height: auto; margin-top: -1.5cqw; }
+}
+
+@media (width: 1440px) {
+  .brand-cards .card-photo {
+    --left: calc(31.89% - clamp(0px, 720px - 100svh, 18px));
+    --top: calc(10.52cqw - clamp(0px, 728px - 100svh, 52px));
+  }
+  .brand-cards .card-photo:not(.grow):is(:hover, :focus-within) {
+    --card-hover-lift: -23px;
+  }
+  .brand-cards .card-photo .card-universities {
+    --logo-size: 54px;
+    --logo-gap: 6px;
+    inset-block-start: 36%;
+    padding-block-start: 4px;
+  }
+  .brand-cards .card-photo .card-universities img {
+    width: 70%;
+    height: 70%;
+  }
+}
+
+@keyframes yandex-star-arrive {
+  from { opacity: 0; transform: translate(-8px, 9px) rotate(-14deg) scale(.72); }
+  to { opacity: 1; transform: none; }
+}
