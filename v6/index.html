@@ -54,28 +54,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   background: currentColor;
 }
 .site-intro-track svg { position: relative; display: block; width: 100%; height: auto; }
-.intro-presentation { overflow: hidden; }
-.site-intro.is-presentation:not(.is-opening) .site-intro-panel { animation: none; }
-.site-intro.is-presentation:not(.is-opening) .site-intro-track { display: none; }
-.site-intro-trigger:not([hidden]) {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  display: grid;
-  place-items: center;
-}
-.site-intro-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
-.site-intro-trigger img {
-  display: block;
-  width: clamp(180px, 30vw, 420px);
-  max-width: calc(100vw - 48px);
-  height: auto;
-}
-.site-intro.is-opening .site-intro-trigger img { animation: site-intro-logo-out .16s ease-out both; }
 .intro-playing .walker:not(.is-docked):not(.is-entering) { visibility: hidden; }
 @keyframes site-intro-rise { to { top: calc(-1 * var(--intro-arrow-height) - 1px); } }
 @keyframes site-intro-open { to { transform: translateX(var(--intro-exit)); } }
-@keyframes site-intro-logo-out { to { opacity: 0; transform: scale(.97); } }
 @media (prefers-reduced-motion: no-preference) {
   .intro-revealing .hero h1 {
     --reveal-delay: .10s;
@@ -1215,17 +1196,13 @@ h1>span{display:block}
   <div class="site-intro-panel site-intro-panel--right">
     <div class="site-intro-track"><svg viewBox="985.408 255.032 196.352 226.619"><use href="#site-intro-arrow" fill="currentColor"/></svg></div>
   </div>
-  <button class="site-intro-trigger" type="button" aria-label="Открыть сайт СМИТАП" hidden>
-    <img src="./assets/logo-white.svg" width="1431" height="482" alt="">
-  </button>
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
 const mascotEntryReady = new Promise(resolve => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const presentation = Q.has('presentation');
   const sectionPreview = ['shot', 'p', 'stats', 'night', 'swarm', 'admissions', 'stamps'].some(key => Q.has(key));
-  const reloadingHome = !presentation && !sectionPreview && !location.hash &&
+  const reloadingHome = !sectionPreview && !location.hash &&
     performance.getEntriesByType('navigation')[0]?.type === 'reload';
   if (reloadingHome && !reduced.matches) {
     const previousRestoration = history.scrollRestoration;
@@ -1235,7 +1212,7 @@ const mascotEntryReady = new Promise(resolve => {
       history.scrollRestoration = previousRestoration;
     }), { once: true });
   }
-  if (!presentation && (reduced.matches || sectionPreview || location.hash || scrollY > 38)) {
+  if (reduced.matches || sectionPreview || location.hash || scrollY > 38) {
     resolve(false);
     return;
   }
@@ -1254,7 +1231,7 @@ const mascotEntryReady = new Promise(resolve => {
     clearTimeout(fallback);
     cleanup.abort();
     intro.hidden = true;
-    root.classList.remove('intro-playing', 'intro-presentation');
+    root.classList.remove('intro-playing');
     if (!completeReveal) {
       clearTimeout(revealTimeout);
       root.classList.remove('intro-revealing');
@@ -1268,44 +1245,19 @@ const mascotEntryReady = new Promise(resolve => {
     if (event.animationName === 'site-intro-open') finish(true);
   }, { signal });
   reduced.addEventListener('change', event => {
-    if (event.matches && (!presentation || intro.classList.contains('is-opening'))) finish();
+    if (event.matches) finish();
   }, { signal });
   root.classList.add('intro-playing');
 
-  if (presentation) {
-    const trigger = intro.querySelector('.site-intro-trigger');
-    intro.classList.add('is-presentation');
-    intro.removeAttribute('aria-hidden');
-    intro.setAttribute('role', 'dialog');
-    intro.setAttribute('aria-modal', 'true');
-    intro.setAttribute('aria-label', 'Заставка СМИТАП');
-    root.classList.add('intro-presentation');
-    trigger.hidden = false;
-    trigger.addEventListener('click', () => {
-      if (reduced.matches) {
-        finish();
-        return;
-      }
-      intro.classList.add('is-opening');
-      startReveal();
-      fallback = setTimeout(finish, 2400);
-    }, { once: true, signal });
-    addEventListener('keydown', event => {
-      if (event.key !== 'Tab') return;
-      event.preventDefault();
-      trigger.focus({ preventScroll: true });
-    }, { signal });
-  } else {
-    startReveal();
-    fallback = setTimeout(finish, 2400);
-    intro.addEventListener('click', () => finish(), { signal });
-    addEventListener('keydown', event => {
-      if (event.key === 'Escape' || event.key === 'Tab') finish();
-    }, { signal });
-    addEventListener('scroll', () => {
-      if (scrollY > 38) finish();
-    }, { passive: true, signal });
-  }
+  startReveal();
+  fallback = setTimeout(finish, 2400);
+  intro.addEventListener('click', () => finish(), { signal });
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' || event.key === 'Tab') finish();
+  }, { signal });
+  addEventListener('scroll', () => {
+    if (scrollY > 38) finish();
+  }, { passive: true, signal });
 
   intro.hidden = false;
 });
